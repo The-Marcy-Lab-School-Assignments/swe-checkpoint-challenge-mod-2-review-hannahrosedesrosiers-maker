@@ -15,12 +15,12 @@ For example, a `Notification` and an `EmailNotification` have an inheritance rel
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. This is composition becaause a house can have many rooms. A room is not a type of house, and a house is not a type of room, rooms are not exclusive to houses
+2. This is inheritence because a bicylce is a type of vehicle.
+3. This is composition because a school has teachers, teachers are not a type of school, and teachers are not exclusive to schools
+4. This is inheritence because a penguin is a type of bird
+5. This is composition because an order has order items
+6. This would be inheritence because a checking account is a specific type of bank account.
 
 ---
 
@@ -34,9 +34,9 @@ b) In the `Library` class from Problem 2, the `books` and `checkedOut` arrays ar
 
 ### Response 2
 
-a) Your response...
+a) Making a property private protects the internal ata so it cant be changed directly from outside the class. This helps to prevent bugs.
 
-b) Your response...
+b) The `books` and  `checkOut` arrays are private to prevent any outside code from mutating books incorrectly. If these properties were public someone could delete books or change the librarys data 
 
 ---
 
@@ -80,12 +80,40 @@ c) Explain why the `withdraw` method in the original code has a logic flaw, and 
 
 ### Response 3
 
-a) Your response...
+a) The `balance` and `transaction` properties should be private. Because allowing access to them lets anyone mutate the balance or transactions, it makes the data untrustworthy.
 
 b) Your rewritten class...
 
 ```js
-// Write your fixed BankAccount class here
+class BankAccount {
+  #balance
+  #transactions
+
+  constructor(ownerName, initialBalance){
+    this.ownerName = ownerName
+    this.#balance = initialBalance
+    this.#transactions = []
+  }
+
+  getBalance() {
+    return this.#balance
+  }
+
+  getTransactions() {
+    return [...this.#transactions]
+  }
+
+  deposit(amount) {
+    this.#balance += amount
+    this.#transactions.push({type: 'deposit', amount})
+  }
+
+  withdraw() {
+    if (amount <= 0 || amount > this.#balance) returnss
+    this.#balance -= amount
+    this.#transactions.push({type: 'withdrawal', amount})
+  }
+}
 ```
 
-c) Your response...
+c) The original `withdraw` method allows you to overdraw the account, the fixed veersion checks that the withdrawal amount does not go over the balance efore subtraacting it 
